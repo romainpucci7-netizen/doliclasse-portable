@@ -1,0 +1,30 @@
+# Clés privées, licences locales et secrets
+*.pem
+*private*
+config_enseignant.json
+.env
+.env.*
+
+# Binaires, archives et bases de données
+*.zip
+*.sha256
+*.exe
+*.sql
+
+# Dossiers runtime et système portable (diffusés via GitHub Releases uniquement)
+_systeme/
+_doliclasse_runtime/
+_internal/
+Exports_Eleve/
+Emails_Envoyes/
+Documents_Telecharges/
+Modeles_Excel/
+
+# Environnements Python et éditeurs
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

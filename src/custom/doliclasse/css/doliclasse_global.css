@@ -1,0 +1,31 @@
+/* DoliClasse Portable - Ajustement global de la barre de menu Dolibarr */
+
+#id-top,
+#id-top .tmenudiv {
+    height: auto !important;
+    min-height: 58px !important;
+}
+
+#id-top li.tmenu,
+#id-top li.tmenusel {
+    max-width: 170px !important;
+    width: auto !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+}
+
+#id-top li#mainmenutd_doliclasse {
+    max-width: none !important;
+}
+
+#id-top li.tmenu a.tmenulabel,
+#id-top li.tmenusel a.tmenulabel,
+#id-top .mainmenuaspan {
+    max-width: none !important;
+    width: auto !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+}

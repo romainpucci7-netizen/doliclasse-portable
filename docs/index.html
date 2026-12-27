@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoliClasse Portable v1.1 — PGI pédagogique 100 % hors-ligne pour lycée professionnel</title>
+  <meta name="description" content="DoliClasse Portable v1.1 : PGI pédagogique hors-ligne sur clé USB basé sur Dolibarr 24.0.3, manuel métier EPSS intégré, export élève temps réel et Mode Enseignant gratuit.">
+  <style>
+    :root {
+      --navy: #263c5c;
+      --navy-dark: #1b2c45;
+      --navy-light: #355482;
+      --accent: #3282c8;
+      --accent-hover: #256aa8;
+      --accent-soft: #eef5fc;
+      --warn-bg: #fff8e6;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #dce2ea;
+      --radius: 12px;
+      --shadow: 0 10px 28px rgba(38, 60, 92, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* En-tête Hero */
+    header.hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 3.25rem 0 3.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e8f2fc;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem 0;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.75rem 0;
+      max-width: 760px;
+      font-size: 1.1rem;
+      color: #dce8f8;
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+      color: #eef5fc;
+    }
+
+    .pillar strong {
+      display: block;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    main {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    /* Section CTA double */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .cta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid var(--navy);
+    }
+
+    .cta-card.teacher {
+      border-top-color: var(--accent);
+    }
+
+    .cta-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-card h2 {
+      margin: 0 0 0.65rem 0;
+      font-size: 1.35rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .cta-card p {
+      margin: 0 0 1rem 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .steps-list {
+      margin: 0 0 1.25rem 0;
+      padding-left: 1.25rem;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .steps-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.95rem 1.25rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(38, 60, 92, 0.22);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(50, 130, 200, 0.22);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .meta-line {
+      margin-top: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Blocs généraux */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-card h2 {
+      margin: 0 0 1rem 0;
+      color: var(--navy);
+      font-size: 1.38rem;
+      line-height: 1.3;
+    }
+
+    /* Encadré SmartScreen */
+    .smartscreen-box {
+      background: var(--warn-bg);
+      border: 1px solid #f3c677;
+      border-left: 6px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .smartscreen-box h2 {
+      margin: 0 0 0.75rem 0;
+      color: var(--warn-text);
+      font-size: 1.35rem;
+    }
+
+    .smartscreen-box p {
+      margin: 0 0 0.85rem 0;
+      color: #451a03;
+    }
+
+    .smartscreen-steps {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #f5d79c;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .smartscreen-steps ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: #3f2108;
+    }
+
+    .smartscreen-steps li {
+      margin-bottom: 0.45rem;
+    }
+
+    .smartscreen-steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .usb-tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .usb-tip {
+      background: #ffffff;
+      border: 1px solid #f3d69c;
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 0.92rem;
+      color: #451a03;
+    }
+
+    /* Bloc SHA-256 */
+    .hash-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: stretch;
+      margin: 0.9rem 0 1.1rem;
+    }
+
+    .hash-code {
+      flex: 1 1 320px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      word-break: break-all;
+      user-select: all;
+      margin: 0;
+    }
+
+    .btn-copy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-copy:hover,
+    .btn-copy:focus-visible {
+      background: var(--navy-dark);
+    }
+
+    .copy-feedback {
+      display: inline-block;
+      margin-left: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ok-text);
+      min-height: 1.2em;
+    }
+
+    .cmd-block {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      color: var(--navy-dark);
+      overflow-x: auto;
+      margin: 0.65rem 0 0;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .faq-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.03rem;
+      color: var(--navy);
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      padding: 2rem 0;
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer a {
+      color: #93c5fd;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 640px) {
+      header.hero {
+        padding: 2.25rem 0 2.5rem;
+      }
+
+      .cta-card,
+      .section-card,
+      .smartscreen-box {
+        padding: 1.35rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="hero-badge">Version 1.1 &bull; Windows 10 / 11 &bull; Logiciel libre GNU GPL v3+</span>
+      <h1>DoliClasse Portable v1.1</h1>
+      <p class="hero-lead">
+        Le PGI pédagogique <strong>100 % hors-ligne sur clé USB</strong> conçu pour les classes de lycée professionnel
+        (Bac Pro AGOrA, Seconde GATL, Économie-Gestion) : lancez un environnement complet sans installation ni accès Internet.
+      </p>
+      <div class="hero-pillars">
+        <div class="pillar">
+          <strong>Dolibarr 24.0.3 autonome</strong>
+          Pile complète Apache, PHP 8.4, MariaDB 11.4 et lanceur intégré en un clic.
+        </div>
+        <div class="pillar">
+          <strong>Manuel métier EPSS v2.0</strong>
+          Aide contextuelle hors-ligne et tutoriels interactifs pas à pas dans le PGI.
+        </div>
+        <div class="pillar">
+          <strong>Export élève temps réel</strong>
+          Archive de rendu avec dump SQL complet et manifeste d'intégrité SHA-256.
+        </div>
+        <div class="pillar">
+          <strong>100 % hors-ligne &amp; RGPD</strong>
+          Aucune donnée d'élève ne quitte la clé USB ; capture locale des e-mails PDF.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Deux appels à l'action distincts -->
+      <section class="cta-grid" aria-label="Téléchargement et activation">
+        <article class="cta-card">
+          <div>
+            <span class="cta-tag">Archive unique &bull; Prêt pour la classe</span>
+            <h2>Télécharger DoliClasse Portable v1.1</h2>
+            <p>
+              Téléchargez l'archive officielle complète (<strong>Gratuit &mdash; Mode Élève prêt à l'emploi</strong>).
+              Décompressez simplement le dossier sur votre clé USB (format NTFS recommandé) et lancez
+              <code>Lancer_DoliClasse.exe</code>.
+            </p>
+            <ul class="steps-list">
+              <li>Aucun droit administrateur Windows requis.</li>
+              <li>Mode Élève sécurisé actif par défaut dès l'ouverture.</li>
+              <li>Base pédagogique propre et prête à l'utilisation.</li>
+            </ul>
+          </div>
+          <div>
+            <a
+              class="btn btn-primary"
+              href="https://github.com/romainpucci7-netizen/doliclasse-portable/releases/download/v1.1.0/DoliClasse_Portable_v1.1.zip"
+            >
+              Télécharger DoliClasse Portable v1.1 (285,4 Mo)
+            </a>
+            <p class="meta-line">
+              Format ZIP &bull; 285,4 Mo &bull; Hébergé sur
+              <a href="https://github.com/romainpucci7-netizen/doliclasse-portable/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="cta-card teacher">
+          <div>
+            <span class="cta-tag">Espace Enseignant &bull; Gratuit</span>
+            <h2>Obtenir la version modifiable (Mode Enseignant)</h2>
+            <p>
+              Vous êtes enseignant et souhaitez personnaliser la base pédagogique, créer vos scénarios, gérer les
+              instantanés modèles ou afficher les repères CCF ? Le <strong>Mode Enseignant</strong> s'active dans
+              le <strong>même logiciel téléchargé</strong> :
+            </p>
+            <ol class="steps-list">
+              <li>Saisissez votre adresse e-mail professionnelle sur le portail enseignant.</li>
+              <li>Recevez immédiatement par e-mail votre clé de licence personnelle <code>DC1...</code>.</li>
+              <li>Collez cette clé dans DoliClasse Portable pour déverrouiller localement l'espace Enseignant.</li>
+            </ol>
+          </div>
+          <div>
+            <a
+              class="btn btn-secondary"
+              href="https://script.google.com/macros/s/AKfycbzqb2PEi_YU0D37e57hmHI0yGJl_FiYr3oqUd01xLJcFbW6FQ92iuk1EbotEeyvXoMG/exec"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Obtenir la version modifiable (Mode Enseignant gratuit)
+            </a>
+            <p class="meta-line">
+              Activation hors-ligne par clé RSA-2048 &bull; Aucune réinstallation nécessaire
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Encadré SmartScreen -->
+      <section class="smartscreen-box" aria-labelledby="smartscreen-title">
+        <h2 id="smartscreen-title">Premier lancement sous Windows (écran bleu SmartScreen)</h2>
+        <p>
+          Lors du tout premier lancement de <code>Lancer_DoliClasse.exe</code>, Windows peut afficher une fenêtre
+          bleue <strong>« Windows a protégé votre ordinateur »</strong> (Microsoft Defender SmartScreen).
+          <strong>C'est tout à fait normal</strong> : DoliClasse Portable est un logiciel éducatif libre distribué
+          gratuitement sans certificat de signature commerciale payant.
+        </p>
+        <div class="smartscreen-steps">
+          <ol>
+            <li>Décompressez intégralement l'archive <code>DoliClasse_Portable_v1.1.zip</code> (ne lancez jamais l'exécutable directement depuis l'aperçu du ZIP).</li>
+            <li>Double-cliquez sur <code>Lancer_DoliClasse.exe</code>.</li>
+            <li>Si l'écran bleu SmartScreen apparaît, cliquez sur <strong>Informations complémentaires</strong> (lien discret sous le texte).</li>
+            <li>Cliquez ensuite sur le bouton <strong>Exécuter quand même</strong> qui apparaît en bas de la fenêtre.</li>
+          </ol>
+        </div>
+        <div class="usb-tips">
+          <div class="usb-tip">
+            <strong>Temps d'ouverture normal sur clé USB :</strong> comptez <strong>20 à 60 secondes</strong> le temps
+            de démarrer MariaDB et Apache localement, puis l'interface Dolibarr s'ouvre automatiquement.
+          </div>
+          <div class="usb-tip">
+            <strong>Clé USB formatée en NTFS recommandée :</strong> une clé USB 3.0 en <strong>NTFS</strong> offre une
+            ouverture nettement plus rapide et une meilleure fiabilité de la base de données qu'en FAT32.
+          </div>
+        </div>
+      </section>
+
+      <!-- Vérification d'intégrité SHA-256 -->
+      <section class="section-card" aria-labelledby="sha256-title">
+        <h2 id="sha256-title">Vérification d'intégrité (SHA-256)</h2>
+        <p>
+          Vous pouvez vérifier que le fichier <code>DoliClasse_Portable_v1.1.zip</code> téléchargé est strictement
+          identique à l'archive officielle (empreinte également disponible dans
+          <a href="https://github.com/romainpucci7-netizen/doliclasse-portable/releases/download/v1.1.0/DoliClasse_Portable_v1.1.zip.sha256">DoliClasse_Portable_v1.1.zip.sha256</a>) :
+        </p>
+        <div class="hash-wrap">
+          <p class="hash-code" id="sha256-value">d7208a1a14e6a715b96f9cfe65ab170ade301f66e3c3bf7821d60bcac23a2c76</p>
+          <button type="button" class="btn-copy" id="copy-hash-btn">Copier l'empreinte</button>
+        </div>
+        <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+        <p style="margin-top: 0.65rem; margin-bottom: 0.4rem;">
+          Commande PowerShell à exécuter dans le dossier contenant le ZIP téléchargé (comparaison insensible à la casse) :
+        </p>
+        <pre class="cmd-block">Get-FileHash DoliClasse_Portable_v1.1.zip -Algorithm SHA256</pre>
+      </section>
+
+      <!-- FAQ courte -->
+      <section class="section-card" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions fréquentes (FAQ)</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Quelle clé USB est recommandée ?</h3>
+            <p>
+              Une clé <strong>USB 3.0 / 3.1 d'au moins 4 Go</strong> formatée en <strong>NTFS</strong> est idéale
+              (l'installation décompressée occupe environ 900 Mo). DoliClasse fonctionne aussi directement depuis
+              un dossier local sur le disque dur du PC de la salle.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Quelle différence entre Mode Élève et Mode Enseignant ?</h3>
+            <p>
+              Le <strong>Mode Élève</strong> (actif par défaut) verrouille l'administration système et masque les
+              repères CCF. Le <strong>Mode Enseignant</strong> (débloqué gratuitement via une clé <code>DC1...</code>)
+              donne accès à la vue Enseignant, à la personnalisation de la base et à la gestion des modèles de classe.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Est-ce conforme au RGPD en classe ?</h3>
+            <p>
+              Oui : DoliClasse Portable fonctionne <strong>100 % hors-ligne</strong>. Aucune donnée saisie par les
+              élèves ne transite par Internet. Seule la demande facultative de clé Enseignant sur le portail externe
+              collecte l'e-mail professionnel de l'enseignant (contact RGPD :
+              <a href="mailto:romain.pucci@ac-versailles.fr">romain.pucci@ac-versailles.fr</a>).
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Comment récupérer les copies et travaux des élèves ?</h3>
+            <p>
+              Le bouton d'<strong>export élève temps réel</strong> crée dans <code>Exports_Eleve/</code> une archive
+              horodatée contenant les documents produits, un dump SQL complet de la base et un manifeste SHA-256
+              permettant de vérifier l'authenticité du rendu.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>
+        <strong>DoliClasse Portable v1.1</strong> &mdash; Créé par <strong>Romain PUCCI</strong> &bull;
+        Licences libres <strong>GNU GPL v3+</strong> &amp; <strong>CC BY-SA 4.0</strong>
+      </p>
+      <nav class="footer-links" aria-label="Liens de pied de page">
+        <a href="https://github.com/romainpucci7-netizen/doliclasse-portable" target="_blank" rel="noopener noreferrer">Code source GitHub</a>
+        <a href="https://github.com/romainpucci7-netizen/doliclasse-portable/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="mentions-legales.html">Mentions légales &amp; RGPD</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-hash-btn');
+      var hashEl = document.getElementById('sha256-value');
+      var feedback = document.getElementById('copy-feedback');
+      if (!btn || !hashEl) return;
+
+      btn.addEventListener('click', function () {
+        var text = (hashEl.textContent || '').trim();
+        function showOk() {
+          if (feedback) {
+            feedback.textContent = 'Empreinte SHA-256 copiée dans le presse-papiers.';
+            setTimeout(function () {
+              feedback.textContent = '';
+            }, 3500);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showOk, function () {
+            fallbackCopy(text, showOk);
+          });
+        } else {
+          fallbackCopy(text, showOk);
+        }
+      });
+
+      function fallbackCopy(text, onSuccess) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (document.execCommand('copy')) {
+            onSuccess();
+          }
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+DOLICLASSE PORTABLE v1.0 - LICENCES DES COMPOSANTS TIERS
+=========================================================
+Projet DoliClasse Portable - Auteur : Romain PUCCI (Licence GNU GPL v3+)
+
+Ce logiciel redistribue des composants tiers sous leurs licences respectives :
+
+1. Dolibarr ERP/CRM 24.0.3
+   Licence : GNU General Public License v3 ou ulterieure (GPL-3.0-or-later)
+   Site    : https://www.dolibarr.org/
+
+2. MariaDB Server 11.4.14 LTS
+   Licence : GNU General Public License v2 (GPL-2.0)
+   Site    : https://mariadb.org/
+
+3. Apache HTTP Server 2.4.71 (Build Win64 Apache Lounge VS18)
+   Licence : Apache License 2.0
+   Site    : https://httpd.apache.org/
+
+4. PHP 8.4.28 (Win64 VS17 Thread Safe)
+   Licence : PHP License v3.01
+   Site    : https://www.php.net/
+
+5. Python 3.15.2 (embarque dans le lanceur compile)
+   Licence : Python Software Foundation License v2 (PSF-2.0)
+   Site    : https://www.python.org/
+
+6. pywebview
+   Licence : BSD 3-Clause License
+   Site    : https://pywebview.flowrl.com/
+
+7. Driver.js (tutoriels interactifs integres dans custom/doliclasse)
+   Licence : MIT License
+   Site    : https://driverjs.com/
+
+8. Biblioteques d'execution Microsoft Visual C++ (DLL Release)
+   Redistribuees conformement aux conditions Microsoft Visual C++ Redistributable.
