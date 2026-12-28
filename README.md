@@ -1,6 +1,6 @@
 # DoliClasse Portable v1.1
 
-**PGI pédagogique 100 % hors-ligne sur clé USB pour le lycée professionnel** (Bac Pro AGOrA, Seconde GATL, Économie-Gestion).
+**PGI pédagogique 100 % hors-ligne sur clé USB pour les classes d'Économie-Gestion** (2nde GATL, Bac Pro AGOrA, STMG, BTS).
 
 - **Site vitrine & téléchargement :** [https://romainpucci7-netizen.github.io/doliclasse-portable/](https://romainpucci7-netizen.github.io/doliclasse-portable/)
 - **Téléchargement direct (Releases) :** [https://github.com/romainpucci7-netizen/doliclasse-portable/releases](https://github.com/romainpucci7-netizen/doliclasse-portable/releases)
@@ -11,15 +11,31 @@
 
 ## Présentation
 
-**DoliClasse Portable** embarque une pile complète **Dolibarr 24.0.3 + Apache + PHP 8.4 + MariaDB 11.4 + lanceur autonome Windows (`pywebview`)** fonctionnant intégralement en local, sans installation sur le poste Windows et sans connexion Internet en salle de classe.
+**DoliClasse Portable** embarque une pile complète **Dolibarr 24.0.3 + Apache + PHP 8.4 + MariaDB 11.4 + lanceur autonome Windows (`pywebview`)** fonctionnant intégralement en local (`127.0.0.1`), sans installation sur le poste Windows et sans connexion Internet en salle de classe.
 
 ### Points clés de la version 1.1
-- **Distribution unique prêts-à-l'emploi (Mode Élève par défaut)** : une seule archive `DoliClasse_Portable_v1.1.zip` hébergée sur [GitHub Releases](https://github.com/romainpucci7-netizen/doliclasse-portable/releases).
-- **Activation locale du Mode Enseignant (gratuit)** : les enseignants souhaitant modifier la base pédagogique, préparer des scénarios ou accéder aux repères CCF peuvent demander gratuitement une clé RSA-2048 (`DC1...`) sur le [portail dédié](https://script.google.com/macros/s/AKfycbzqb2PEi_YU0D37e57hmHI0yGJl_FiYr3oqUd01xLJcFbW6FQ92iuk1EbotEeyvXoMG/exec) et l'activer directement dans le logiciel.
-- **Manuel métier EPSS v2.0 intégré** : aide contextuelle hors-ligne et tutoriels interactifs pas à pas (Driver.js) adaptés aux profils Élève et Enseignant.
-- **Export élève en temps réel** : génération d'une archive de travail élève incluant le dump SQL complet et un manifeste d'intégrité SHA-256.
-- **Simulation SMTP hors-ligne** : capture locale des e-mails envoyés depuis Dolibarr dans `Emails_Envoyes/` avec pièces jointes PDF.
+- **Distribution unique prête à l'emploi (Mode Élève par défaut)** : une seule archive `DoliClasse_Portable_v1.1.zip` (**285,4 Mo** — `18 792 fichiers`) hébergée sur [GitHub Releases](https://github.com/romainpucci7-netizen/doliclasse-portable/releases).
+- **Activation locale du Mode Enseignant (gratuit)** : les enseignants souhaitant modifier la base pédagogique, importer une entreprise par Excel, gérer l'Instantané Maître ou accéder aux repères CCF peuvent demander gratuitement une clé RSA-2048 (`DC1...`) sur le [portail dédié](https://script.google.com/macros/s/AKfycbzqb2PEi_YU0D37e57hmHI0yGJl_FiYr3oqUd01xLJcFbW6FQ92iuk1EbotEeyvXoMG/exec) et l'activer directement dans le logiciel.
+- **Copilote pédagogique EPSS v2.0 intégré** : 24 écrans métiers documentés, 58 étapes guidées interactives (Driver.js), dictionnaire des champs et recherche hors-ligne, avec Vue Enseignant réservée au profil Enseignant.
+- **Export élève en temps réel** : génération en 1 clic d'une archive normée de rendu élève (`.zip` + dump SQL + PDF + e-mails + manifeste SHA-256).
+- **Compatibilité Windows « Mark of the Web » (`Zone.Identifier`)** : prise en charge native sur clé USB NTFS grâce à `Lancer_DoliClasse.exe.config` (`<loadFromRemoteSources enabled="true" />`, aucune commande PowerShell requise).
 - **Conformité RGPD en classe** : fonctionnement 100 % hors-ligne, aucune donnée d'élève ne quitte la clé USB.
+
+---
+
+## Installation & Vérification d'intégrité
+
+- **Temps de décompression initial :** l'archive `DoliClasse_Portable_v1.1.zip` pèse **285,4 Mo** mais contient **18 792 fichiers**. Sur une clé USB, comptez **environ 1 heure en général** pour une extraction complète (privilégiez une clé USB formatée en **NTFS**, ne fermez jamais la fenêtre d'extraction avant 100 %, et ne séparez jamais `Lancer_DoliClasse.exe` de son fichier voisin `Lancer_DoliClasse.exe.config`).
+- **Séances suivantes :** plus rien à décompresser, DoliClasse démarre en **20 à 60 secondes**.
+- **Empreinte SHA-256 officielle (`v1.1.0`) :**
+
+```text
+b744ead91e276dce69894dc68faedb4a3e4d66daad9500b30b50607733b3df7a  DoliClasse_Portable_v1.1.zip
+```
+
+```powershell
+Get-FileHash .\DoliClasse_Portable_v1.1.zip -Algorithm SHA256
+```
 
 ---
 
@@ -30,16 +46,16 @@ Ce dépôt héberge le site GitHub Pages (`docs/`) ainsi que le code source open
 ```text
 .
 ├── docs/
-│   ├── index.html               # Page vitrine GitHub Pages
-│   └── mentions-legales.html    # Mentions légales & politique RGPD
+│   ├── index.html                    # Page vitrine GitHub Pages
+│   └── mentions-legales.html         # Mentions légales & politique RGPD
 ├── src/
 │   ├── Lancer_DoliClasse.exe.config  # Configuration .NET (loadFromRemoteSources / Mark of the Web)
 │   ├── lancer_doliclasse.py          # Lanceur de bureau autonome (pywebview)
-│   ├── outils_doliclasse.py     # Exports, sauvegardes, vérification RSA-2048
-│   ├── smtp_doliclasse.py       # Serveur SMTP local hors-ligne
-│   └── custom/doliclasse/       # Module Dolibarr personnalisé + manuel EPSS v2.0
-├── LICENSE                      # Licence GNU GPL v3
-└── THIRD_PARTY_LICENSES.txt     # Licences des composants tiers embarqués
+│   ├── outils_doliclasse.py          # Exports, sauvegardes, vérification RSA-2048
+│   ├── smtp_doliclasse.py            # Serveur SMTP local hors-ligne
+│   └── custom/doliclasse/            # Module Dolibarr personnalisé + manuel EPSS v2.0
+├── LICENSE                           # Licence GNU GPL v3
+└── THIRD_PARTY_LICENSES.txt          # Licences des composants tiers embarqués
 ```
 
 Les exécutables compilés et les binaires de la pile portable (`Lancer_DoliClasse.exe`, Apache, PHP, MariaDB, Dolibarr) ne sont pas versionnés dans Git : ils sont distribués dans l'archive officielle sur [GitHub Releases](https://github.com/romainpucci7-netizen/doliclasse-portable/releases).
