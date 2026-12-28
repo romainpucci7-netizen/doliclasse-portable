@@ -33,7 +33,8 @@ Ce dépôt héberge le site GitHub Pages (`docs/`) ainsi que le code source open
 │   ├── index.html               # Page vitrine GitHub Pages
 │   └── mentions-legales.html    # Mentions légales & politique RGPD
 ├── src/
-│   ├── lancer_doliclasse.py     # Lanceur de bureau autonome (pywebview)
+│   ├── Lancer_DoliClasse.exe.config  # Configuration .NET (loadFromRemoteSources / Mark of the Web)
+│   ├── lancer_doliclasse.py          # Lanceur de bureau autonome (pywebview)
 │   ├── outils_doliclasse.py     # Exports, sauvegardes, vérification RSA-2048
 │   ├── smtp_doliclasse.py       # Serveur SMTP local hors-ligne
 │   └── custom/doliclasse/       # Module Dolibarr personnalisé + manuel EPSS v2.0
