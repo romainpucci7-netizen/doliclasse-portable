@@ -1,5 +1,9 @@
 <?php
 /*
+ * Copyright (C) 2026 Romain PUCCI
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * DoliClasse Portable - Mode d'emploi integre, page A propos et retours utilisateurs
  * Licence : GNU GPL v3+
  */

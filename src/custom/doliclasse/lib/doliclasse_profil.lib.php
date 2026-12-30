@@ -1,5 +1,9 @@
 <?php
 /*
+ * Copyright (C) 2026 Romain PUCCI
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * DoliClasse Portable - Gestion des 3 profils (Eleve / Enseignant / Admin) et memorisation USB
  * Licence : GNU GPL v3+
  */

@@ -1,0 +1,66 @@
+DOLICLASSE PORTABLE v1.1 — NOTICE DE PATERNITÉ, LICENCES ET CONDITIONS D'UTILISATION
+====================================================================================
+
+1. PROJET & AUTEUR
+------------------
+DoliClasse Portable (v1.1)
+Conçu et maintenu par Romain PUCCI (enseignant en Économie-Gestion), 2026.
+Logiciel pédagogique 100 % libre et gratuit destiné à l'Éducation nationale.
+
+Site officiel : https://romainpucci7-netizen.github.io/doliclasse-portable/
+Dépôt GitHub  : https://github.com/romainpucci7-netizen/doliclasse-portable
+
+
+2. LICENCES APPLICABLES
+-----------------------
+- Code source original (lanceur Python, simulateur SMTP local, utilitaires,
+  module Dolibarr custom/doliclasse/) :
+  Copyright (C) 2026 Romain PUCCI
+  Licence : GNU General Public License v3.0 ou ultérieure (GNU GPL v3+ /
+  SPDX : GPL-3.0-or-later) — voir le fichier LICENSE.
+
+- Libellés d'interface extraits de Dolibarr 24.0.3 (htdocs/langs/fr_FR/*.lang) :
+  Licence : GNU General Public License v3.0 ou ultérieure (GNU GPL v3+).
+
+- Extraits documentaires issus de WikiDoli (custom/doliclasse/data/guide_metier.min.json) :
+  Licence : Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0
+  International (CC BY-SA 4.0).
+
+- Composants tiers embarqués (Apache HTTP Server, PHP, MariaDB, Dolibarr ERP/CRM,
+  Driver.js, PyWebView, Python, etc.) :
+  Chaque composant reste régi par sa licence d'origine — voir THIRD_PARTY_LICENSES.txt.
+
+
+3. CONDITIONS DE REDISTRIBUTION ET MODIFICATIONS (GNU GPL v3+)
+--------------------------------------------------------------
+Toute copie, redistribution ou adaptation de DoliClasse Portable doit impérativement :
+  1. Conserver la présente notice de paternité (Romain PUCCI) ainsi que les mentions
+     de copyright et les licences associées ;
+  2. Rester placée sous licence GNU GPL v3+ avec mise à disposition du code source
+     correspondant ;
+  3. Signaler explicitement et de manière visible les modifications apportées.
+
+Toute version modifiée non officielle doit indiquer clairement qu'il s'agit d'un
+dérivé non maintenu par l'auteur d'origine (Romain PUCCI).
+
+
+4. CLAUSE D'EXCLUSION DE GARANTIE ET LIMITATION DE RESPONSABILITÉ
+-----------------------------------------------------------------
+Conformément aux articles 15 et 16 de la licence GNU GPL v3, ce logiciel est fourni
+« en l'état » (« AS IS »), sans garantie d'aucune sorte, expresse ou implicite,
+y compris sans garantie de qualité marchande ou d'adéquation à un usage particulier.
+
+DoliClasse Portable est destiné exclusivement à un usage pédagogique de simulation :
+les documents générés (devis, commandes, factures, avoirs, écritures comptables,
+e-mails simulés) n'ont aucune valeur fiscale, juridique ou comptable réelle.
+
+L'auteur ne saurait être tenu responsable d'une perte de données liée à une
+manipulation incorrecte, un retrait brutal de clé USB sans éjection préalable ou une
+défaillance matérielle. Il est recommandé d'exporter régulièrement les travaux et de
+fermer proprement la fenêtre avant de débrancher le support USB.
+
+
+5. CONTACT & RGPD
+-----------------
+Pour toute question relative au projet ou à la protection des données personnelles
+(RGPD) : romain.pucci@ac-versailles.fr

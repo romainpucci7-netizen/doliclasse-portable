@@ -1,5 +1,9 @@
 <?php
 /*
+ * Copyright (C) 2026 Romain PUCCI
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * DoliClasse Portable - Hook global de filtrage de la barre de menu
  * Licence : GNU GPL v3+
  */

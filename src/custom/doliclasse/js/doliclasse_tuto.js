@@ -1,4 +1,8 @@
 /*
+ * Copyright (C) 2026 Romain PUCCI
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * DoliClasse Portable - Tutoriels interactifs contextuels (Driver.js hors-ligne)
  * Couvre le Bureau 5S, l'import Excel et les 7 points fragiles Dolibarr (toutes formations)
  * Licence : GNU GPL v3+

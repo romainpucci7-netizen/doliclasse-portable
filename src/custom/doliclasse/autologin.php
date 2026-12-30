@@ -1,5 +1,9 @@
 <?php
 /*
+ * Copyright (C) 2026 Romain PUCCI
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * DoliClasse Portable - Tunnel de choix de profil (Eleve / Enseignant / Admin) & Connexion auto
  * Licence : GNU GPL v3+
  */

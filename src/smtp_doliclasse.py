@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Romain PUCCI
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 DoliClasse Portable - Serveur SMTP local de simulation (Mail Catcher hors-ligne)
 Intercepte les e-mails envoyes par Dolibarr (PHP mail) et les enregistre dans Emails_Envoyes/

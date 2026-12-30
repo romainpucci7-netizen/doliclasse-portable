@@ -1,5 +1,9 @@
 <?php
 /*
+ * Copyright (C) 2026 Romain PUCCI
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * DoliClasse Portable - Interface simplifiee de gestion de la base Excel (.xlsx)
  * Licence : GNU GPL v3+
  */

@@ -459,6 +459,7 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 1.9rem 2rem;
+      margin-bottom: 1.85rem;
     }
 
     .teacher-card h2 {
@@ -545,7 +546,7 @@
           class="btn btn-primary"
           href="https://github.com/romainpucci7-netizen/doliclasse-portable/releases/download/v1.1.0/DoliClasse_Portable_v1.1.zip"
         >
-          ⬇️ Télécharger DoliClasse Portable v1.1 (Mode Élève — 285,4 Mo)
+          ⬇️ Télécharger DoliClasse Portable v1.1 (Mode Élève — 285,3 Mo)
         </a>
         <a
           class="btn btn-secondary"
@@ -569,7 +570,7 @@
       <section class="alert-amber" aria-labelledby="alert-extract-title">
         <h2 id="alert-extract-title">⏳ À SAVOIR AVANT DE COMMENCER — COMPTER ENVIRON 1 HEURE POUR LA 1RE INSTALLATION SUR CLÉ USB</h2>
         <p>
-          L'archive pèse <strong>285,4 Mo</strong> mais contient plus de <strong>18 700 petits fichiers</strong>
+          L'archive pèse <strong>285,3 Mo</strong> mais contient plus de <strong>18 700 petits fichiers</strong>
           (serveur Apache, PHP 8.4, MariaDB, Dolibarr 24.0.3 et manuel hors-ligne).
         </p>
         <ul>
@@ -630,7 +631,7 @@
             <span class="step-num" aria-hidden="true">1</span>
             <div class="step-body">
               <p>
-                <strong>⬇️ Télécharger l'archive (285,4 Mo) :</strong> cliquez sur le bouton bleu ci-dessus. Windows
+                <strong>⬇️ Télécharger l'archive (285,3 Mo) :</strong> cliquez sur le bouton bleu ci-dessus. Windows
                 enregistre <code>DoliClasse_Portable_v1.1.zip</code> dans votre dossier <strong>Téléchargements</strong>.
               </p>
             </div>
@@ -692,13 +693,13 @@
         <h2 id="sha256-title">Vérification d'intégrité (Empreinte SHA-256 &amp; Transparence DSI)</h2>
         <ul class="meta-list">
           <li><strong>Version officielle :</strong> <code>v1.1.0</code> (Gold Master public — 28 décembre 2026)</li>
-          <li><strong>Fichier d'archive :</strong> <code>DoliClasse_Portable_v1.1.zip</code> (<strong>285,4 Mo</strong> / <code>299 213 061 octets</code> — <code>18 792 fichiers</code>)</li>
+          <li><strong>Fichier d'archive :</strong> <code>DoliClasse_Portable_v1.1.zip</code> (<strong>285,3 Mo</strong> / <code>299 197 361 octets</code> — <code>18 793 fichiers</code>)</li>
           <li><strong>Correctif inclus :</strong> Prise en charge native du marquage Windows sur clé NTFS (<code>Lancer_DoliClasse.exe.config</code> — aucune commande PowerShell requise)</li>
         </ul>
 
         <p style="margin: 0 0 0.35rem 0;"><strong>Empreinte SHA-256 officielle :</strong></p>
         <div class="hash-wrap">
-          <p class="hash-code" id="sha256-value">b744ead91e276dce69894dc68faedb4a3e4d66daad9500b30b50607733b3df7a</p>
+          <p class="hash-code" id="sha256-value">2f1d4f97b6f8a38de56d77dc2ccfcffee6351995ec3bb903f6a3e20072d8cf97</p>
           <button type="button" class="btn-copy" id="copy-hash-btn">📋 Copier l'empreinte SHA-256</button>
         </div>
         <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
@@ -746,6 +747,64 @@
         >
           🔑 Demander ma clé Enseignant gratuite
         </a>
+      </section>
+
+      <!-- Bloc 7b : Licence libre, Paternité & Conditions d'utilisation -->
+      <section class="section-card" aria-labelledby="license-title">
+        <h2 id="license-title">⚖️ Licence libre, Paternité &amp; Conditions d'utilisation</h2>
+        <ul class="meta-list">
+          <li>
+            <strong>Paternité &amp; gratuité :</strong> <strong>DoliClasse Portable</strong> est conçu et maintenu par
+            <strong>Romain PUCCI</strong> (enseignant en Économie-Gestion) et distribué <strong>100 % gratuitement</strong>
+            pour les élèves, enseignants et établissements de l'Éducation nationale.
+          </li>
+          <li>
+            <strong>Licences libres compatibles :</strong> le code source original (lanceur Python, simulateur SMTP local,
+            utilitaires et module Dolibarr <code>custom/doliclasse</code>) ainsi que les libellés extraits de Dolibarr 24.0.3
+            sont publiés sous licence <strong>GNU General Public License v3 ou ultérieure (GNU GPL v3+)</strong>. Les extraits
+            documentaires issus de WikiDoli (<code>guide_metier.min.json</code>) sont publiés sous licence
+            <strong>CC BY-SA 4.0</strong>.
+          </li>
+          <li>
+            <strong>Clause d'exclusion de garantie :</strong> conformément aux articles 15 et 16 de la licence GNU GPL v3, ce
+            logiciel est fourni « en l'état » (« AS IS »), sans garantie d'aucune sorte. Il est destiné exclusivement à un
+            <strong>usage pédagogique de simulation</strong> : les documents générés (devis, commandes, factures, écritures)
+            n'ont aucune valeur fiscale, juridique ou comptable réelle. L'auteur ne saurait être tenu responsable d'une perte de
+            données (retrait brutal de clé USB ou défaillance matérielle).
+          </li>
+          <li>
+            <strong>Redistribution &amp; versions dérivées :</strong> toute copie ou adaptation doit conserver la mention de
+            paternité (<strong>Romain PUCCI</strong>), rester sous licence <strong>GNU GPL v3+</strong> avec code source ouvert
+            et signaler explicitement les modifications apportées. Toute version modifiée non officielle doit indiquer clairement
+            qu'il s'agit d'un dérivé non maintenu par l'auteur d'origine.
+          </li>
+        </ul>
+        <div class="dsi-links">
+          <a
+            class="dsi-link"
+            href="https://github.com/romainpucci7-netizen/doliclasse-portable/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📜 Consulter LICENSE (GNU GPL v3)
+          </a>
+          <a
+            class="dsi-link"
+            href="https://github.com/romainpucci7-netizen/doliclasse-portable/blob/main/NOTICE.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ⚖️ Consulter NOTICE.txt
+          </a>
+          <a
+            class="dsi-link"
+            href="https://github.com/romainpucci7-netizen/doliclasse-portable/blob/main/THIRD_PARTY_LICENSES.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📦 Consulter THIRD_PARTY_LICENSES.txt
+          </a>
+        </div>
       </section>
     </div>
   </main>

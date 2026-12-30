@@ -1,5 +1,9 @@
 <?php
 /*
+ * Copyright (C) 2026 Romain PUCCI
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * DoliClasse Portable - Bibliotheque de generation et lecture Excel (.xlsx)
  * Licence : GNU GPL v3+
  */

@@ -1,5 +1,9 @@
 <?php
 /*
+ * Copyright (C) 2026 Romain PUCCI
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * DoliClasse Portable - Bureau pedagogique en tuiles par poles metiers (Approche 5S)
  * Licence : GNU GPL v3+
  */
@@ -327,6 +331,16 @@ llxHeader('', 'Bureau DoliClasse', '', '', 0, 0, array(), array('/doliclasse/css
 			</section>
 		<?php endforeach; ?>
 	<?php endif; ?>
+
+	<details class="dc-legal-box">
+		<summary>⚖️ À propos, Licence libre (GNU GPL v3+) &amp; Conditions d'utilisation</summary>
+		<div class="dc-legal-body">
+			<p><strong>Paternité :</strong> DoliClasse Portable v1.1 — Conçu et maintenu par <strong>Romain PUCCI</strong> (enseignant en Économie-Gestion).</p>
+			<p><strong>Licences :</strong> Code source libre <strong>GNU GPL v3+</strong> (<a href="https://github.com/romainpucci7-netizen/doliclasse-portable" target="_blank" rel="noopener noreferrer">dépôt GitHub officiel</a>) &bull; Ressources documentaires WikiDoli <strong>CC BY-SA 4.0</strong> &bull; Détails dans <code>NOTICE.txt</code> et <code>THIRD_PARTY_LICENSES.txt</code>.</p>
+			<p><strong>Clause d'usage &amp; non-garantie :</strong> Logiciel pédagogique gratuit fourni « en l'état », sans garantie. Usage strictement éducatif (les pièces générées sont sans valeur fiscale ni comptable). Pensez à exporter régulièrement vos travaux et à fermer proprement la fenêtre avant d'éjecter la clé USB.</p>
+			<p><strong>Redistribution :</strong> Toute redistribution doit conserver la mention de l'auteur, la licence GNU GPL v3+ et signaler clairement les éventuelles modifications.</p>
+		</div>
+	</details>
 </div>
 
 <?php

@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Romain PUCCI
+# SPDX-License-Identifier: GPL-3.0-or-later
 import base64
 import ctypes
 import hashlib
